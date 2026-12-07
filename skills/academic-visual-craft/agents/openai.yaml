@@ -1,0 +1,4 @@
+interface:
+  display_name: "Academic Visual Craft"
+  short_description: "Publication-grade figures, LaTeX tables, schematics, and academic UIs"
+  default_prompt: "Use $academic-visual-craft to design and render publication-ready Matplotlib figures, booktabs LaTeX tables, clean schematics, or an academic web workbench using verified serif typography, muted scientific palettes, and automated layout auditing."

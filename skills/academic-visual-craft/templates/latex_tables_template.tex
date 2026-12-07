@@ -1,0 +1,169 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.45in,paperwidth=8.5in,paperheight=9.15in]{geometry}
+\usepackage{mathptmx}
+\usepackage{amsmath,amssymb}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{pifont}
+\usepackage[font=small,labelfont=bf,skip=4pt]{caption}
+\renewcommand{\thetable}{\Roman{table}}
+
+% Academic Visual Craft — Booktabs Table Macros
+\definecolor{MethodRowTint}{RGB}{236,245,252} % #ECF5FC
+\definecolor{GainGreen}{RGB}{0,100,80}        % #006450
+\definecolor{LossRed}{RGB}{155,28,28}         % #9B1C1C
+
+\newcommand{\methodrow}{\rowcolor{MethodRowTint}}
+\newcommand{\sigdag}{\textsuperscript{\textcolor{GainGreen}{\dag}}}
+\newcommand{\pgup}[1]{\nobreak\hspace{0.15em}\textcolor{GainGreen}{\mbox{(#1)}}}
+\newcommand{\pgdown}[1]{\nobreak\hspace{0.15em}\textcolor{LossRed}{\mbox{(#1)}}}
+\newcommand{\abyes}{\textcolor{GainGreen}{\ding{51}}}
+\newcommand{\abno}{\textcolor{black!65}{\ding{55}}}
+
+\pagestyle{empty}
+
+\begin{document}
+\begin{center}
+\textbf{\large Academic Visual Craft --- Booktabs LaTeX Table Showcase (Synthetic Data)}
+\end{center}
+\vspace{-6pt}
+\begin{table}[!ht]
+\centering
+\begingroup
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabularx}{\textwidth}{@{}l*{5}{>{\centering\arraybackslash}X}>{\centering\arraybackslash}X@{}}
+\toprule
+\multirow{2}{*}{\textbf{Method}} & \textbf{Fold I} & \textbf{Fold II} & \textbf{Fold III} & \textbf{Fold IV} & \textbf{Fold V} & \multirow{2}{*}{\textbf{Average}} \\
+ & \textbf{TD: Cohort-A} & \textbf{TD: Cohort-B} & \textbf{TD: Cohort-C} & \textbf{TD: Cohort-D} & \textbf{TD: Cohort-E} &  \\
+\cmidrule(r){1-1}
+\cmidrule(lr){2-2}
+\cmidrule(lr){3-3}
+\cmidrule(lr){4-4}
+\cmidrule(lr){5-5}
+\cmidrule(lr){6-6}
+\cmidrule(l){7-7}
+\multicolumn{7}{@{}l@{}}{\textit{Standard Backbones (No Explicit Domain Generalization)}} \\
+\addlinespace[2pt]
+ConvNet-S (2022) & \mbox{68.40\,$\pm$\,0.74} & \mbox{62.15\,$\pm$\,0.92} & \mbox{70.85\,$\pm$\,0.68} & \mbox{66.20\,$\pm$\,0.81} & \mbox{58.90\,$\pm$\,0.96} & \mbox{\textbf{65.30}\,$\pm$\,0.42} \\
+WaveEnc-B (2024) & \mbox{70.12\,$\pm$\,0.69} & \mbox{64.80\,$\pm$\,0.88} & \mbox{72.30\,$\pm$\,0.64} & \mbox{68.45\,$\pm$\,0.77} & \mbox{61.35\,$\pm$\,0.91} & \mbox{\textbf{67.40}\,$\pm$\,0.39} \\
+\midrule
+\multicolumn{7}{@{}l@{}}{\textit{Explicit Domain Generalization and Spectral Normalization Baselines}} \\
+\addlinespace[2pt]
+CovMatch (2016) & \mbox{71.85\,$\pm$\,0.66} & \mbox{66.40\,$\pm$\,0.85} & \mbox{73.10\,$\pm$\,0.61} & \mbox{69.25\,$\pm$\,0.74} & \mbox{63.70\,$\pm$\,0.88} & \mbox{\textbf{68.86}\,$\pm$\,0.37} \\
+SpecAlign (2024) & \mbox{73.60\,$\pm$\,0.62} & \mbox{69.10\,$\pm$\,0.79} & \mbox{74.90\,$\pm$\,0.58} & \mbox{71.80\,$\pm$\,0.70} & \mbox{67.45\,$\pm$\,0.82} & \mbox{\textbf{71.37}\,$\pm$\,0.35} \\
+GlobalRef-Norm (2025) & \mbox{74.95\,$\pm$\,0.58} & \mbox{70.85\,$\pm$\,0.74} & \mbox{75.60\,$\pm$\,0.55} & \mbox{73.10\,$\pm$\,0.66} & \mbox{69.80\,$\pm$\,0.78} & \mbox{\textbf{72.86}\,$\pm$\,0.33} \\
+\midrule
+\multicolumn{7}{@{}l@{}}{\textit{Proposed Method (Synthetic Demo Benchmark)}} \\
+\addlinespace[2pt]
+\methodrow
+ProtoCal (15-min Online) & \mbox{76.20\,$\pm$\,0.55} & \mbox{72.35\,$\pm$\,0.70} & \mbox{76.85\,$\pm$\,0.52} & \mbox{74.55\,$\pm$\,0.63} & \mbox{71.90\,$\pm$\,0.74} & \mbox{\textbf{74.37}\,$\pm$\,0.31} \\
+\methodrow
+ProtoCal (Full Context) & \mbox{\textbf{76.48}\,$\pm$\,0.54} & \mbox{\textbf{72.70}\,$\pm$\,0.69} & \mbox{\textbf{77.12}\,$\pm$\,0.51} & \mbox{\textbf{74.82}\,$\pm$\,0.62} & \mbox{\textbf{72.35}\,$\pm$\,0.72} & \mbox{\textbf{74.69}\,$\pm$\,0.30} \\
+\bottomrule
+\end{tabularx}
+\endgroup
+\caption{Main benchmark comparison (CI Mode, synthetic demo): Five-fold leave-one-cohort-out Macro-F1 (\%) reported as mean $\pm$ 95\% subject-level bootstrap CI half-width. Best per-column values and the Average column are bold; proposed rows use light-blue tint.}
+\label{tab:demo_main_ci}
+\end{table}
+
+\vspace{2pt}
+\begin{table}[!ht]
+\centering
+\begingroup
+\scriptsize
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabularx}{\textwidth}{@{}l*{5}{>{\centering\arraybackslash}X}>{\centering\arraybackslash}X@{}}
+\toprule
+\multirow{2}{*}{\textbf{Method}} & \textbf{Fold I} & \textbf{Fold II} & \textbf{Fold III} & \textbf{Fold IV} & \textbf{Fold V} & \multirow{2}{*}{\textbf{Average}} \\
+ & \textbf{TD: Cohort-A} & \textbf{TD: Cohort-B} & \textbf{TD: Cohort-C} & \textbf{TD: Cohort-D} & \textbf{TD: Cohort-E} &  \\
+\cmidrule(r){1-1}
+\cmidrule(lr){2-2}
+\cmidrule(lr){3-3}
+\cmidrule(lr){4-4}
+\cmidrule(lr){5-5}
+\cmidrule(lr){6-6}
+\cmidrule(l){7-7}
+\multicolumn{7}{@{}l@{}}{\textit{External Backbones (+ ProtoCal: Prototype-Conditioned Calibration)}} \\
+\addlinespace[2pt]
+ConvNet-S (2022) & \mbox{68.40\,$\pm$\,0.74} & \mbox{62.15\,$\pm$\,0.92} & \mbox{70.85\,$\pm$\,0.68} & \mbox{66.20\,$\pm$\,0.81} & \mbox{58.90\,$\pm$\,0.96} & \mbox{\textbf{65.30}\,$\pm$\,0.42} \\
+\methodrow
+\quad + ProtoCal & \mbox{73.95\,$\pm$\,0.61\sigdag} & \mbox{69.40\,$\pm$\,0.76\sigdag} & \mbox{74.80\,$\pm$\,0.58\sigdag} & \mbox{71.65\,$\pm$\,0.68\sigdag} & \mbox{68.30\,$\pm$\,0.79\sigdag} & \mbox{\textbf{71.62}\,$\pm$\,0.34\sigdag} \\
+\addlinespace[1.5pt]
+WaveEnc-B (2024) & \mbox{70.12\,$\pm$\,0.69} & \mbox{64.80\,$\pm$\,0.88} & \mbox{72.30\,$\pm$\,0.64} & \mbox{68.45\,$\pm$\,0.77} & \mbox{61.35\,$\pm$\,0.91} & \mbox{\textbf{67.40}\,$\pm$\,0.39} \\
+\methodrow
+\quad + ProtoCal & \mbox{75.10\,$\pm$\,0.57\sigdag} & \mbox{70.95\,$\pm$\,0.72\sigdag} & \mbox{75.75\,$\pm$\,0.55\sigdag} & \mbox{73.20\,$\pm$\,0.65\sigdag} & \mbox{70.10\,$\pm$\,0.75\sigdag} & \mbox{\textbf{73.02}\,$\pm$\,0.32\sigdag} \\
+\midrule
+\multicolumn{7}{@{}l@{}}{\textit{External Explicit DG Methods (+ ProtoEnv: Source-Only Environment Reorganization)}} \\
+\addlinespace[2pt]
+EnvAlign (2012) & \mbox{69.50\,$\pm$\,0.71} & \mbox{67.20\,$\pm$\,0.83} & \mbox{71.40\,$\pm$\,0.66} & \mbox{68.10\,$\pm$\,0.76} & \mbox{60.45\,$\pm$\,0.92} & \mbox{\textbf{67.33}\,$\pm$\,0.40} \\
+\methodrow
+\quad + ProtoEnv & \mbox{73.25\,$\pm$\,0.63\sigdag} & \mbox{66.85\,$\pm$\,0.81} & \mbox{74.05\,$\pm$\,0.60\sigdag} & \mbox{71.90\,$\pm$\,0.69\sigdag} & \mbox{66.80\,$\pm$\,0.81\sigdag} & \mbox{\textbf{70.57}\,$\pm$\,0.36\sigdag} \\
+\bottomrule
+\end{tabularx}
+\endgroup
+\caption{Plug-and-play compatibility verification (Journal CI + Dagger Mode, synthetic demo). Green \sigdag\ indicates paired bootstrap 95\% CI strictly $> 0$ ($p < 0.05$).}
+\label{tab:demo_plug_ci}
+\end{table}
+
+\vspace{2pt}
+\begin{table}[!ht]
+\centering
+\begingroup
+\scriptsize
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabularx}{\textwidth}{@{}l*{5}{>{\centering\arraybackslash}X}>{\centering\arraybackslash}X@{}}
+\toprule
+\multirow{2}{*}{\textbf{Method}} & \textbf{Fold I} & \textbf{Fold II} & \textbf{Fold III} & \textbf{Fold IV} & \textbf{Fold V} & \multirow{2}{*}{\textbf{Average}} \\
+ & \textbf{TD: Cohort-A} & \textbf{TD: Cohort-B} & \textbf{TD: Cohort-C} & \textbf{TD: Cohort-D} & \textbf{TD: Cohort-E} &  \\
+\cmidrule(r){1-1}
+\cmidrule(lr){2-2}
+\cmidrule(lr){3-3}
+\cmidrule(lr){4-4}
+\cmidrule(lr){5-5}
+\cmidrule(lr){6-6}
+\cmidrule(l){7-7}
+\multicolumn{7}{@{}l@{}}{\textit{External Methods — Compact Conference Inline-Delta Variant}} \\
+\addlinespace[2pt]
+ConvNet-S (2022) & 68.40 & 62.15 & 70.85 & 66.20 & 58.90 & \textbf{65.30} \\
+\methodrow
+\quad + ProtoCal & \mbox{73.95\,\pgup{+5.55}} & \mbox{69.40\,\pgup{+7.25}} & \mbox{74.80\,\pgup{+3.95}} & \mbox{71.65\,\pgup{+5.45}} & \mbox{68.30\,\pgup{+9.40}} & \mbox{\textbf{71.62}\,\pgup{+6.32}} \\
+\addlinespace[1.5pt]
+EnvAlign (2012) & 69.50 & 67.20 & 71.40 & 68.10 & 60.45 & \textbf{67.33} \\
+\methodrow
+\quad + ProtoEnv & \mbox{73.25\,\pgup{+3.75}} & \mbox{66.85\,\pgdown{-0.35}} & \mbox{74.05\,\pgup{+2.65}} & \mbox{71.90\,\pgup{+3.80}} & \mbox{66.80\,\pgup{+6.35}} & \mbox{\textbf{70.57}\,\pgup{+3.24}} \\
+\bottomrule
+\end{tabularx}
+\endgroup
+\caption{Plug-and-play compatibility (Compact Inline-Delta Variant, synthetic demo): Parenthesized percentage-point changes relative to each paired baseline (green: improvement; red: degradation).}
+\label{tab:demo_plug_delta}
+\end{table}
+
+\vspace{2pt}
+\begin{table}[!ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabularx}{0.72\textwidth}{@{}l*{5}{>{\centering\arraybackslash}X}r@{}}
+\toprule
+\textbf{Configuration} & \textbf{B} & \textbf{G} & \textbf{D} & \textbf{P} & \textbf{M} & \textbf{Avg.} \\
+\midrule
+Baseline (uncalibrated) & \abno & \abno & \abno & \abno & \abno & \mbox{68.90\,$\pm$\,0.41} \\
+Batch spectral norm & \abyes & \abno & \abno & \abno & \abno & \mbox{70.45\,$\pm$\,0.39} \\
+Global reference & \abno & \abyes & \abno & \abno & \abno & \mbox{72.10\,$\pm$\,0.35} \\
+Cohort-wise reference & \abno & \abno & \abyes & \abno & \abno & \mbox{72.85\,$\pm$\,0.34} \\
+Matched cohort reference & \abno & \abno & \abyes & \abno & \abyes & \mbox{73.60\,$\pm$\,0.33} \\
+ProtoCal Hard Top-1 & \abno & \abno & \abno & \abyes & \abyes & \mbox{74.18\,$\pm$\,0.31} \\
+\methodrow
+ProtoCal Soft Barycenter & \abno & \abno & \abno & \abyes & \abyes & \mbox{\textbf{74.69}\,$\pm$\,0.30} \\
+\bottomrule
+\end{tabularx}
+\caption{Progressive component ablation matrix (synthetic demo): Five-fold average Macro-F1 (\%) across reference granularities (B: batch, G: global, D: cohort, P: profile) and target-conditioned matching (M).}
+\label{tab:demo_ablation}
+\end{table}
+
+\end{document}
