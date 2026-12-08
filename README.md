@@ -1,17 +1,36 @@
-# Academic Visual Craft
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/hero-banner-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/hero-banner-light.svg">
+    <img src="assets/hero-banner-light.svg" alt="Academic Visual Craft — Publication-Grade Figures, Booktabs Tables &amp; Academic UIs" width="100%">
+  </picture>
+</p>
 
 <p align="center"><strong>A publication-grade Agent Skill and executable toolkit for Matplotlib figures, zero-vline booktabs LaTeX tables, restrained schematics, and Apple × Linear academic web UIs.</strong></p>
 
-<p align="center"><strong>Stop letting AI generate neon default charts and broken tables. Ship camera-ready scientific visuals on the first pass.</strong></p>
+<p align="center"><em>Stop letting AI generate neon default charts and broken tables. Ship camera-ready scientific visuals on the first pass.</em></p>
+
+<div align="center">
+
+**English** &nbsp;/&nbsp; [简体中文](README.zh-CN.md)
+
+</div>
 
 <p align="center">
-  <a href="https://github.com/XingXingYuoos/academic-visual-craft/actions/workflows/tests.yml"><img alt="Tests" src="https://github.com/XingXingYuoos/academic-visual-craft/actions/workflows/tests.yml/badge.svg"></a>
-  <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-006450.svg"></a>
-  <img alt="Agent Skill" src="https://img.shields.io/badge/Agent-Skill-0D7DBA.svg">
-  <img alt="English and Chinese" src="https://img.shields.io/badge/docs-English%20%7C%20中文-8052B2.svg">
+  <a href="https://github.com/XingXingYuoos/academic-visual-craft/actions/workflows/tests.yml"><img alt="Tests" src="https://img.shields.io/github/actions/workflow/status/XingXingYuoos/academic-visual-craft/tests.yml?style=flat&label=Tests&labelColor=1D1D1F&color=0071E3"></a>
+  <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/License-MIT-3A3A3C?style=flat&labelColor=1D1D1F"></a>
+  <img alt="Agent Skill" src="https://img.shields.io/badge/Agent-Skill-0071E3?style=flat&labelColor=1D1D1F">
+  <img alt="7 Archetypes" src="https://img.shields.io/badge/Charts-7%20Archetypes-3A3A3C?style=flat&labelColor=1D1D1F">
+  <img alt="English and Chinese" src="https://img.shields.io/badge/Docs-EN%20%7C%20ZH-3A3A3C?style=flat&labelColor=1D1D1F">
 </p>
 
-English · [简体中文](README.zh-CN.md)
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/divider-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/divider-light.svg">
+    <img src="assets/divider-light.svg" width="100%" alt="">
+  </picture>
+</p>
 
 Default AI-generated scientific plots fail peer-review scrutiny immediately: jarring RGB primaries, sans-serif fonts clashing with LaTeX prose, overlapping legends, hand-transcribed tables with vertical borders, and cluttered rainbow diagrams. **Academic Visual Craft** encodes a complete, battle-tested visual system—plus importable Python libraries and automated collision auditing—so any coding agent produces cohesive, venue-ready outputs automatically.
 

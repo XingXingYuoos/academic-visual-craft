@@ -1,17 +1,36 @@
-# Academic Visual Craft · 学术视觉工艺
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/hero-banner-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/hero-banner-light.svg">
+    <img src="assets/hero-banner-light.svg" alt="Academic Visual Craft · 学术视觉工艺" width="100%">
+  </picture>
+</p>
 
 <p align="center"><strong>面向顶刊顶会的 Agent Skill 与可执行工具箱：Matplotlib 科研统计图、零竖线 booktabs LaTeX 三线表、克制架构图与 Apple × Linear 学术工具界面。</strong></p>
 
-<p align="center"><strong>别再让 AI 吐出刺眼纯色默认图和破损表格。一次生成达到投稿标准的科研视觉产物。</strong></p>
+<p align="center"><em>别再让 AI 吐出刺眼纯色默认图和破损表格。一次生成达到投稿标准的科研视觉产物。</em></p>
+
+<div align="center">
+
+[English](README.md) &nbsp;/&nbsp; **简体中文**
+
+</div>
 
 <p align="center">
-  <a href="https://github.com/XingXingYuoos/academic-visual-craft/actions/workflows/tests.yml"><img alt="测试" src="https://github.com/XingXingYuoos/academic-visual-craft/actions/workflows/tests.yml/badge.svg"></a>
-  <a href="LICENSE"><img alt="MIT 许可证" src="https://img.shields.io/badge/license-MIT-006450.svg"></a>
-  <img alt="Agent Skill" src="https://img.shields.io/badge/Agent-Skill-0D7DBA.svg">
-  <img alt="中英文文档" src="https://img.shields.io/badge/docs-English%20%7C%20中文-8052B2.svg">
+  <a href="https://github.com/XingXingYuoos/academic-visual-craft/actions/workflows/tests.yml"><img alt="测试" src="https://img.shields.io/github/actions/workflow/status/XingXingYuoos/academic-visual-craft/tests.yml?style=flat&label=Tests&labelColor=1D1D1F&color=0071E3"></a>
+  <a href="LICENSE"><img alt="MIT 许可证" src="https://img.shields.io/badge/License-MIT-3A3A3C?style=flat&labelColor=1D1D1F"></a>
+  <img alt="Agent Skill" src="https://img.shields.io/badge/Agent-Skill-0071E3?style=flat&labelColor=1D1D1F">
+  <img alt="7 类图表范式" src="https://img.shields.io/badge/Charts-7%20Archetypes-3A3A3C?style=flat&labelColor=1D1D1F">
+  <img alt="中英文文档" src="https://img.shields.io/badge/Docs-EN%20%7C%20ZH-3A3A3C?style=flat&labelColor=1D1D1F">
 </p>
 
-[English](README.md) · 简体中文
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/divider-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/divider-light.svg">
+    <img src="assets/divider-light.svg" width="100%" alt="">
+  </picture>
+</p>
 
 AI 默认生成的科研图表常在同行评审中直接露怯：刺眼的纯 RGB 原色、与正文割裂的无衬线字体、互相遮挡的图例、手工抄写且塞满竖线的表格、以及彩虹色信息过载的架构图。**Academic Visual Craft** 将一套经顶会顶刊实战校验的学术视觉体系沉淀为可直接导入的 Python 工具库与自动化碰撞审计流程，让任意编程助手首次输出即高度统一、清爽克制、可直接编译投稿。
 
